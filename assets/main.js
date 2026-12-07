@@ -44,7 +44,7 @@ function shell(){
 <p>Os e-mails são enviados pelo domínio <strong>@turbotiger.com.br</strong>. Caso não receba a mensagem, verifique sua caixa de spam.</p>
 <p>Pelo mesmo WhatsApp em que receber seus códigos, você poderá conversar com o agente, tirar dúvidas e acompanhar o crescimento da mobilização nacional, a organização da ANDRA e os debates no STF e no Congresso Nacional sobre o futuro das apostas online no Brasil.</p>
 <p><strong>Nunca compartilhe sua senha ou seus códigos de segurança durante as conversas.</strong></p></div><label>E-mail<input id="email" type="email" autocomplete="email" required maxlength="160" aria-describedby="emailFormatHint"><small id="emailFormatHint" class="field-note" aria-live="polite"></small></label><label class="check"><input id="ageAccept" type="checkbox" required><span>Confirmo que tenho 18 anos ou mais.</span></label><p class="field-note">A partir da confirmação do e-mail, a ANDRA salva os dados validados a cada etapa. Se você interromper o cadastro, enviaremos um lembrete por e-mail após 24 horas. Os dados do cadastro incompleto serão apagados após 7 dias sem avanço. <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p><div class="otp-row"><button id="sendEmailCode" type="button" class="button button-outline">Solicitar código para validar seu e-mail</button><input id="emailCode" inputmode="numeric" maxlength="6" placeholder="Código" aria-describedby="emailCodeHint" aria-label="Código de confirmação do e-mail"></div><small id="emailCodeHint" class="field-note code-hint" aria-live="polite"></small><button id="existingEmailLogin" class="text-button" type="button" hidden>Acessar a Área do interessado</button></section>
-<section data-step="2" hidden><div class="whatsapp-verify-row"><label for="phone">WhatsApp<input id="phone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" required maxlength="16" aria-describedby="dddHint"></label><button id="sendCode" type="button" class="button button-outline">Solicitar código para validar seu WhatsApp</button><input id="waCode" inputmode="numeric" maxlength="6" placeholder="Código" aria-describedby="waCodeHint" aria-label="Código de confirmação do WhatsApp"></div><small id="waCodeHint" class="field-note code-hint" aria-live="polite"></small><small id="dddHint" class="field-note whatsapp-hint" aria-live="polite"></small></section>
+<section data-step="2" hidden>${whatsAppFields(false)}</section>
 <section data-step="3" hidden><label>CPF<input id="cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14" required></label><label>Data de nascimento<input id="birth" type="date" required></label><div class="field-note"><p>Seu CPF e sua data de nascimento serão conferidos por meio do Serpro (Serviço Federal de Processamento de Dados), empresa pública federal, de forma segura e sigilosa.</p><p>Essa validação é necessária para confirmar sua identidade e maioridade, evitar cadastros duplicados e garantir a legitimidade da nossa mobilização nacional.</p><p>Após a validação, seus dados serão armazenados pela ANDRA com acesso restrito, respeitando a Lei Geral de Proteção de Dados (LGPD), e não serão divulgados publicamente.</p></div><div id="identityAlert" class="alert" role="status" hidden></div><button class="button full" id="validateBtn" type="button">Validar dados <span>→</span></button></section>
 <section data-step="4" hidden><label>Nome completo<input id="fullName" readonly autocomplete="name" required maxlength="160"></label><label>Estado<select id="state" required><option value="">Selecione</option>${states.map(s=>`<option value="${s}">${s} — ${stateNames[s]}</option>`).join('')}</select><small id="stateAuto" class="field-note" hidden>Estado preenchido pelo DDD. Você pode alterá-lo se morar em outro estado.</small></label><label>Cidade<input id="city" maxlength="100" required list="cityOptions" autocomplete="off" disabled><datalist id="cityOptions"></datalist><small id="cityHint" class="field-note" aria-live="polite">Selecione o estado primeiro.</small></label><label>Codinome<input id="codinome" aria-describedby="nicknameStatus" minlength="6" maxlength="15" autocomplete="nickname" placeholder="6 a 15 caracteres" required><small class="field-note">Use no mínimo 6 e no máximo 15 caracteres. São permitidos letras, números, ponto e sublinhado. <span id="nicknameStatus" aria-live="polite"></span></small></label><label class="check"><input id="showReferralRank" type="checkbox"><span>Autorizo a exibição pública do meu codinome e do número de indicações concluídas no Top 10 da ANDRA.</span></label><label>Crie sua senha<span class="password-input-wrap"><input id="newPassword" type="password" autocomplete="off" minlength="6" maxlength="10" required aria-describedby="passwordRules"><button class="password-toggle" type="button" data-password-target="newPassword" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label><small id="passwordRules" class="field-note" aria-live="polite">A senha deve conter pelo menos 6 caracteres, uma letra maiúscula, uma minúscula, um número e um símbolo (!@#$%^&amp;*).</small><label>Confirme sua senha<span class="password-input-wrap"><input id="confirmPassword" type="password" autocomplete="off" minlength="6" maxlength="10" required aria-describedby="passwordMatch"><button class="password-toggle" type="button" data-password-target="confirmPassword" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></span><small id="passwordMatch" class="field-note" aria-live="polite"></small></label><label class="check"><input id="legalAccept" type="checkbox" required><span>Li e aceito o <a href="/termo.html" target="_blank">Termo de Manifestação de Interesse</a>, a <a href="/privacidade.html" target="_blank">Política de Privacidade</a> e os <a href="/termos.html" target="_blank">Termos de Uso</a>.</span></label><button class="button full" id="createAccount" type="submit" disabled>Concluir cadastro</button></section><section data-step="5" hidden class="complete"><div class="complete-icon">✓</div><h3>Cadastro concluído</h3><p id="completeText">Sua manifestação de interesse foi registrada. Acesse sua área para acompanhar sua participação.</p></section></form></section>
       <section id="duvidas" class="faq"><span class="eyebrow">TRANSPARÊNCIA</span><h2>Conheça a ANDRA e esclareça suas dúvidas.</h2><div class="faq-grid"><article><h3>A ANDRA já está formalmente constituída?</h3><p>Ainda não. Estamos em fase de organização e mobilização nacional, reunindo pessoas interessadas em construir uma associação independente, sem fins lucrativos e dedicada à defesa e representação dos apostadores brasileiros.</p></article>
@@ -106,6 +106,7 @@ async function api(action,payload={},token=''){
 }
  function validCpf(v){const n=v.replace(/\D/g,'');if(n.length!==11||/^([0-9])\1+$/.test(n))return false;for(let t=9;t<11;t++){let sum=0;for(let i=0;i<t;i++)sum+=Number(n[i])*(t+1-i);const d=(sum*10)%11%10;if(d!==Number(n[t]))return false;}return true;}
 function validEmail(value){const text=String(value||'').trim();if(text.length>160)return false;const at=text.indexOf('@');if(at<1||text.indexOf('@',at+1)!==-1)return false;const local=text.slice(0,at),domain=text.slice(at+1);return !!local&&!!domain&&!local.startsWith('.')&&!local.endsWith('.')&&!local.includes('..')&&/^[A-Za-z0-9!#$%&'*+/=?^_`{|}~.-]+$/.test(local)&&!domain.startsWith('.')&&!domain.endsWith('.')&&!domain.includes('..')&&domain.includes('.')&&!/(^|\.)-/.test(domain)&&!/-(\.|$)/.test(domain)&&/^[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(domain);}
+const dddState={'11':'SP','12':'SP','13':'SP','14':'SP','15':'SP','16':'SP','17':'SP','18':'SP','19':'SP','21':'RJ','22':'RJ','24':'RJ','27':'ES','28':'ES','31':'MG','32':'MG','33':'MG','34':'MG','35':'MG','37':'MG','38':'MG','41':'PR','42':'PR','43':'PR','44':'PR','45':'PR','46':'PR','47':'SC','48':'SC','49':'SC','51':'RS','53':'RS','54':'RS','55':'RS','61':'DF','62':'GO','63':'TO','64':'GO','65':'MT','66':'MT','67':'MS','68':'AC','69':'RO','71':'BA','73':'BA','74':'BA','75':'BA','77':'BA','79':'SE','81':'PE','82':'AL','83':'PB','84':'RN','85':'CE','86':'PI','87':'PE','88':'CE','89':'PI','91':'PA','92':'AM','93':'PA','94':'PA','95':'RR','96':'AP','97':'AM','98':'MA','99':'MA'};
 const validDdds=new Set('11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99'.split(' '));
 function validBrazilPhone(value){const n=String(value||'').replace(/\D/g,'');return n.length===11&&n[2]==='9'&&validDdds.has(n.slice(0,2));}
 function passwordChecks(value){return {length:value.length>=6&&value.length<=10,upper:/[A-Z]/.test(value),lower:/[a-z]/.test(value),number:/\d/.test(value),symbol:/[!@#$%^&*]/.test(value)};}
@@ -249,8 +250,8 @@ function wire(){
    stateSelect.addEventListener('change',()=>{document.querySelector('#stateAuto').hidden=!settingStateFromDdd;if(!settingStateFromDdd)dddManuallyOverridden=true;selectedCity=null;cityRequest++;window.clearTimeout(cityTimer);window.__andraCities=[];const city=document.querySelector('#city');city.value='';city.disabled=!stateSelect.value;document.querySelector('#cityOptions').replaceChildren();document.querySelector('#cityHint').textContent=city.disabled?'Selecione o estado primeiro.':'Digite para buscar e selecione uma cidade da lista.';});
   const cityInput=document.querySelector('#city');cityInput.addEventListener('input',()=>{const uf=document.querySelector('#state').value,query=cityInput.value.trim(),exact=(window.__andraCities||[]).find(x=>x.uf===uf&&x.name.toLocaleLowerCase('pt-BR')===query.toLocaleLowerCase('pt-BR'));window.clearTimeout(cityTimer);cityRequest++;document.querySelector('#cityOptions').replaceChildren();if(exact){selectedCity=exact;document.querySelector('#cityHint').textContent=`${exact.name} — ${uf}, selecionada do cadastro oficial.`;return;}selectedCity=null;const seq=cityRequest;if(!uf||query.length<2){document.querySelector('#cityHint').textContent=uf?'Digite pelo menos 2 letras para buscar.':'Selecione o estado primeiro.';return;}document.querySelector('#cityHint').textContent='Buscando cidades…';cityTimer=window.setTimeout(async()=>{try{if(!supabase)throw new Error('localização indisponível');const {data,error}=await supabase.rpc('espera_cidades_uf_rpc',{p_uf:uf,p_busca:query,p_limite:40});if(error)throw error;const rows=(data?.cidades||[]).map(normalizeLocationRow).filter(x=>x.name&&x.uf===uf&&/^\d{7}$/.test(x.ibge));if(seq!==cityRequest)return;window.__andraCities=rows;const list=document.querySelector('#cityOptions');rows.forEach(x=>{const option=document.createElement('option');option.value=x.name;list.append(option);});document.querySelector('#cityHint').textContent=rows.length?'Selecione uma cidade apresentada na lista.':`Nenhuma cidade encontrada para ${uf}.`;}catch{if(seq===cityRequest)document.querySelector('#cityHint').textContent='Não foi possível carregar as cidades agora. Tente novamente.';}},260);});
   cityInput.addEventListener('change',()=>{window.clearTimeout(cityTimer);cityRequest++;const uf=document.querySelector('#state').value,typed=cityInput.value.trim().toLocaleLowerCase('pt-BR');selectedCity=(window.__andraCities||[]).find(x=>x.uf===uf&&x.name.toLocaleLowerCase('pt-BR')===typed)||null;document.querySelector('#cityOptions').replaceChildren();document.querySelector('#cityHint').textContent=selectedCity?`${selectedCity.name} — ${uf}, selecionada do cadastro oficial.`:'Selecione uma cidade retornada pela lista.';});
-  const dddState={'11':'SP','12':'SP','13':'SP','14':'SP','15':'SP','16':'SP','17':'SP','18':'SP','19':'SP','21':'RJ','22':'RJ','24':'RJ','27':'ES','28':'ES','31':'MG','32':'MG','33':'MG','34':'MG','35':'MG','37':'MG','38':'MG','41':'PR','42':'PR','43':'PR','44':'PR','45':'PR','46':'PR','47':'SC','48':'SC','49':'SC','51':'RS','53':'RS','54':'RS','55':'RS','61':'DF','62':'GO','63':'TO','64':'GO','65':'MT','66':'MT','67':'MS','68':'AC','69':'RO','71':'BA','73':'BA','74':'BA','75':'BA','77':'BA','79':'SE','81':'PE','82':'AL','83':'PB','84':'RN','85':'CE','86':'PI','87':'PE','88':'CE','89':'PI','91':'PA','92':'AM','93':'PA','94':'PA','95':'RR','96':'AP','97':'AM','98':'MA','99':'MA'};
-    async function requestWhatsAppCode(automatic=false){if(phoneSending || !verifiedEmail || !ageAccept.checked)return;const value=phone.value.replace(/\D/g,'');if(!validBrazilPhone(value)){phone.dispatchEvent(new Event('blur'));return;}if(phoneSendTimer)window.clearTimeout(phoneSendTimer);phoneAttemptedValue=value;const requestGeneration=++phoneRequestGeneration;phoneSending=true;waSendButton.disabled=true;waSendButton.textContent='Verificando…';waCode.value='';waCodeHint.textContent='';phoneCodeAttempt='';try{let result;if(demoMode){result={expires_in_seconds:180};waCodeHint.textContent='Demonstração: use o código 123456. Nenhuma mensagem foi enviada.';}else result=await draftApi('whatsapp-send-code',{phone:value});if(requestGeneration!==phoneRequestGeneration||phone.value.replace(/\D/g,'')!==value)return;verifiedPhone='';const ddd=value.slice(0,2),uf=dddState[ddd];dddHint.textContent=`DDD ${ddd} - ${stateNames[uf]}`;dddHint.dataset.state='neutral';waCode.hidden=false;waCode.disabled=false;waSendButton.dataset.initialLabel=initialWaButtonText;startCodeCountdown('sendCode','waCodeHint','waCode',result.expires_in_seconds||180,'WhatsApp');}catch(error){if(requestGeneration!==phoneRequestGeneration||phone.value.replace(/\D/g,'')!==value)return;const message=error.message;dddHint.textContent=message;dddHint.dataset.state='invalid';waCode.hidden=true;waCode.disabled=true;const unregistered=message.includes('não está cadastrado no WhatsApp'),duplicate=message.includes('já está associado a um cadastro');waSendButton.disabled=unregistered||duplicate;waSendButton.textContent=unregistered?'Número não localizado':duplicate?'WhatsApp já cadastrado':'Reenviar código';if(!automatic&&!waSendButton.disabled)showAlert(document.querySelector('#formAlert'),message);}finally{if(requestGeneration===phoneRequestGeneration)phoneSending=false;}}
+
+    async function requestWhatsAppCode(automatic=false){if(phoneSending || !verifiedEmail || !ageAccept.checked)return;const value=phone.value.replace(/\D/g,'');if(!validBrazilPhone(value)){phone.dispatchEvent(new Event('blur'));return;}if(phoneSendTimer)window.clearTimeout(phoneSendTimer);phoneAttemptedValue=value;const requestGeneration=++phoneRequestGeneration;phoneSending=true;waSendButton.disabled=true;waSendButton.textContent='Verificando…';waCode.value='';waCodeHint.textContent='';phoneCodeAttempt='';try{let result;if(demoMode){result={expires_in_seconds:180};waCodeHint.textContent='Demonstração: use o código 123456. Nenhuma mensagem foi enviada.';}else result=await draftApi('whatsapp-send-code',{phone:value});if(requestGeneration!==phoneRequestGeneration||phone.value.replace(/\D/g,'')!==value)return;verifiedPhone='';const ddd=value.slice(0,2),uf=dddState[ddd];dddHint.textContent=`DDD ${ddd} - ${stateNames[uf]}`;dddHint.dataset.state='neutral';waCode.hidden=false;waCode.disabled=false;waSendButton.dataset.initialLabel=initialWaButtonText;startCodeCountdown('sendCode','waCodeHint','waCode',result.expires_in_seconds||180,'WhatsApp');}catch(error){if(requestGeneration!==phoneRequestGeneration||phone.value.replace(/\D/g,'')!==value)return;const message=error.message;dddHint.textContent=message;dddHint.dataset.state='invalid';waCode.hidden=true;waCode.disabled=true;const unregistered=message.includes('não está cadastrado no WhatsApp'),duplicate=message.includes('já está associado a um cadastro');waSendButton.disabled=unregistered||duplicate;waSendButton.textContent=unregistered?'Número não localizado':duplicate?'Já cadastrado':'Reenviar código';if(!automatic&&!waSendButton.disabled)showAlert(document.querySelector('#formAlert'),message);}finally{if(requestGeneration===phoneRequestGeneration)phoneSending=false;}}
    const emailButton=document.querySelector('#sendEmailCode');
    emailCode.disabled=emailButton.disabled=true;
    ageAccept.addEventListener('change',()=>{
@@ -417,7 +418,10 @@ function renderDashboard(data,token){
   const invitation=message+'\n\n'+link;
   const mobile=navigator.userAgentData?.mobile || matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
   let share=Boolean(mobile && navigator.share);
-  document.querySelector('#loginContent').innerHTML=`<span class="eyebrow">MINHA ÁREA</span><h2>Olá${name?', '+escapeHtml(name):''}</h2><div class="member-number">${data.position ? 'Sua posição é '+String(data.position).padStart(3,'0') : 'Cadastro fora da lista de interessados ativos'}</div><div class="dashboard-stats"><span>Total de cadastrados na ANDRA</span><b>${data.total||0}</b></div><h3>Compartilhe o convite</h3><div class="invite-link">${escapeHtml(invitation)}</div><button id="copyInvite" class="button full" ${link?'':'disabled'}>${share?'Compartilhar link':'Copiar link'}</button><small id="inviteStatus" role="status"></small><p>Cadastros indicados por você: <strong>${data.direct_referrals??0}</strong></p>`;
+  document.querySelector('#loginContent').innerHTML=`<span class="eyebrow">MINHA ÁREA</span><h2>Olá${name?', '+escapeHtml(name):''}</h2><div class="member-number">${data.position ? 'Sua posição é '+String(data.position).padStart(3,'0') : 'Cadastro fora da lista de interessados ativos'}</div><div class="dashboard-stats"><span>Total de cadastrados na ANDRA</span><b>${data.total||0}</b></div><div class="dashboard-stats"><span>Cadastros indicados por você</span><b>${data.direct_referrals??0}</b></div><h3>Compartilhe o convite</h3><div class="invite-link">${escapeHtml(invitation)}</div><button id="copyInvite" class="button full" ${link?'':'disabled'}>${share?'Compartilhar link':'Copiar link'}</button><small id="inviteStatus" role="status"></small><details id="residenceEditor"><summary>Meus dados</summary><dl class="member-details"><dt>Nome completo</dt><dd>${escapeHtml(data.full_name)}</dd><dt>Codinome</dt><dd>${escapeHtml(data.codinome)}</dd><dt>E-mail de acesso</dt><dd>${escapeHtml(data.email)}</dd><dt>WhatsApp</dt><dd><span id="memberPhone">${mobileMask(data.whatsapp)}</span>${editPencil('phoneEdit','WhatsApp')}</dd></dl><div class="phone-editor" id="phoneEdit" hidden>${whatsAppFields(true)}</div><dl class="member-details"><dt>Residência</dt><dd><span id="currentResidence"></span>${editPencil('placeEdit','cidade e estado')}</dd></dl><form id="placeEdit" hidden><label>Estado<select name="uf">${states.map(uf=>`<option>${uf}</option>`).join('')}</select></label><label>Cidade<input name="query" list="memberCityOptions" autocomplete="off" placeholder="Digite o nome da cidade" maxlength="100"></label><datalist id="memberCityOptions"></datalist><button class="button full" disabled>Salvar alteração</button><p role="status"></p></form></details>`;
+  const editor=document.querySelector('#residenceEditor');
+  if(data.status==='valido')wireResidence(editor,data,token);
+  else editor.hidden=true;
   const button=document.querySelector('#copyInvite'),status=document.querySelector('#inviteStatus');
   button.onclick=async()=>{
     status.textContent='';
@@ -433,6 +437,127 @@ function renderDashboard(data,token){
     }
     try{await navigator.clipboard.writeText(invitation);status.textContent='Mensagem e link copiados!';}
     catch{status.textContent='Selecione e copie a mensagem e o link acima.';}
+  };
+}
+function mobileMask(value){
+  let n=String(value||'').replace(/\D/g,'');
+  if(n.length===13 && n.startsWith('55'))n=n.slice(2);
+  n=n.slice(0,11);
+  return n.length<=2?n:'('+n.slice(0,2)+') '+n.slice(2,7)+(n.length>7?'-'+n.slice(7):'');
+}
+function editPencil(target,label){
+  return `<button type="button" class="member-pencil" aria-controls="${target}" aria-expanded="false" aria-label="Editar ${label}" title="Editar ${label}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 5 4 4M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15z"/></svg></button>`;
+}
+function whatsAppFields(edit){
+  const phone=edit?'memberNewPhone':'phone', send=edit?'memberSendCode':'sendCode';
+  const code=edit?'memberWaCode':'waCode', hint=edit?'memberWaHint':'waCodeHint', ddd=edit?'memberDddHint':'dddHint';
+  return `<div class="whatsapp-verify-row"><label for="${phone}">${edit?'Novo WhatsApp':'WhatsApp'}<input id="${phone}" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" required maxlength="16" aria-describedby="${ddd}"></label><button id="${send}" type="button" class="button button-outline">Solicitar código para validar seu WhatsApp</button><input id="${code}" inputmode="numeric" maxlength="6" placeholder="Código" aria-describedby="${hint}" aria-label="Código de confirmação do WhatsApp"></div><small id="${hint}" class="field-note code-hint" aria-live="polite"></small><small id="${ddd}" class="field-note whatsapp-hint" aria-live="polite"></small>`;
+}
+function wirePhoneChange(editor,token){
+  const panel=editor.querySelector('#phoneEdit'),phone=panel.querySelector('input[type=tel]');
+  const send=panel.querySelector('button'),code=panel.querySelector('[inputmode=numeric]');
+  const hint=panel.querySelector('.code-hint'),ddd=panel.querySelector('.whatsapp-hint');
+  let version=0,timer;
+  function reset(){
+    version++;clearTimeout(timer);clearInterval(codeCountdowns.get(send.id));codeCountdowns.delete(send.id);
+    hint.textContent=ddd.textContent='';hint.dataset.state=ddd.dataset.state='';
+    code.value='';code.hidden=code.disabled=true;send.hidden=false;send.disabled=true;send.textContent='Aguardando número…';
+  }
+  reset();
+  function isCurrent(number){
+    if(!number || number!==editor.querySelector('#memberPhone').textContent.replace(/\D/g,''))return false;
+    send.disabled=true;send.textContent='Número atual';ddd.textContent='Este já é o seu WhatsApp cadastrado.';
+    return true;
+  }
+  phone.oninput=()=>{
+    reset();phone.value=mobileMask(phone.value);
+    const n=phone.value.replace(/\D/g,''),prefix=n.slice(0,2),uf=dddState[prefix];
+    if(isCurrent(n))return;
+    if(prefix.length===2)ddd.textContent=uf?'DDD '+prefix+' - '+stateNames[uf]:'DDD não reconhecido. Confira os dois primeiros dígitos.';
+    if(validBrazilPhone(n)){send.textContent='Verificando…';timer=setTimeout(requestCode,650);}
+  };
+  async function requestCode(){
+    if(!panel.isConnected || panel.hidden || !editor.open || !panel.closest('dialog')?.open)return;
+    const request=++version, number=phone.value.replace(/\D/g,'');
+    if(isCurrent(number))return;
+    send.disabled=true;send.textContent='Verificando…';code.value='';code.hidden=code.disabled=true;hint.textContent='';
+    try{
+      const result=await api('phone-change-send',{phone:number},token);
+      if(request!==version || !panel.isConnected)return;
+      ddd.dataset.state='neutral';ddd.textContent='DDD '+number.slice(0,2)+' - '+stateNames[dddState[number.slice(0,2)]];
+      startCodeCountdown(send.id,hint.id,code.id,result.expires_in_seconds||180,'WhatsApp');
+    }catch(e){
+      if(request!==version)return;
+      ddd.textContent=e.message;ddd.dataset.state='invalid';
+      const missing=e.message.includes('não está cadastrado no WhatsApp'), taken=e.message.includes('já está associado a um cadastro');
+      send.disabled=missing||taken;send.textContent=missing?'Número não localizado':taken?'Já cadastrado':'Reenviar código';
+    }
+  }
+  send.onclick=requestCode;
+  code.oninput=async()=>{
+    code.value=code.value.replace(/\D/g,'').slice(0,6);hint.textContent='';
+    if(code.value.length!==6)return;
+    const request=version,number=phone.value.replace(/\D/g,'');
+    code.readOnly=phone.readOnly=true;hint.dataset.state='';hint.textContent='Conferindo o código…';
+    try{
+      await api('phone-change-confirm',{phone:number,code:code.value},token);
+      if(request!==version)return;
+      reset();editor.querySelector('#memberPhone').textContent=mobileMask(number);
+      send.hidden=true;ddd.dataset.state='valid';ddd.textContent='WhatsApp validado!';
+    }catch(e){
+      if(request!==version)return;
+      hint.textContent=/incorreto|inválido/i.test(e.message)?'Código inválido, verifique!':e.message;hint.dataset.state='invalid';
+    }finally{code.readOnly=phone.readOnly=false;}
+  };
+  new MutationObserver(()=>{if(panel.hidden){clearTimeout(timer);if(send.textContent==='Verificando…' && !code.readOnly){phone.value='';reset();}}}).observe(panel,{attributes:true,attributeFilter:['hidden']});
+}
+function wireResidence(editor,data,token){
+  wirePhoneChange(editor,token);
+  for(const pencil of editor.querySelectorAll('.member-pencil')){
+    const panel=document.getElementById(pencil.getAttribute('aria-controls'));
+    pencil.onclick=()=>{
+      panel.hidden=!panel.hidden;
+      pencil.setAttribute('aria-expanded',String(!panel.hidden));
+      if(!panel.hidden)panel.querySelector('input,select').focus();
+    };
+  }
+  const form=editor.querySelector('#placeEdit'),{uf,query}=form.elements;
+  const save=form.querySelector('.button'),notice=form.querySelector('[role=status]'),list=form.querySelector('datalist');
+  const current=editor.querySelector('#currentResidence');
+  current.textContent=data.cidade+' — '+data.estado;
+  uf.value=data.estado;
+  let generation=0, rows=[], timer;
+  const selection=()=>rows.find(item=>item.name.toLocaleLowerCase('pt-BR')===query.value.trim().toLocaleLowerCase('pt-BR'));
+  function reset(){generation++;clearTimeout(timer);rows=[];list.replaceChildren();save.disabled=true;notice.textContent='';}
+  uf.onchange=()=>{query.value='';reset();query.focus();};
+  query.oninput=()=>{
+    if(selection()){generation++;clearTimeout(timer);save.disabled=false;notice.textContent='';return;}
+    reset();
+    const version=generation, term=query.value.trim();
+    if(term.length<2)return;
+    timer=setTimeout(async()=>{
+      try{
+        const {data:result,error}=await supabase.rpc('espera_cidades_uf_rpc',{p_uf:uf.value,p_busca:term,p_limite:40});
+        if(version!==generation)return;
+        if(error)throw error;
+        rows=(result?.cidades||[]).map(normalizeLocationRow).filter(row=>row.uf===uf.value);
+        rows.forEach(row=>list.append(new Option(row.name,row.name)));
+        save.disabled=!selection();
+        notice.textContent=rows.length?'':'Nenhuma cidade encontrada.';
+      }catch{if(version===generation)notice.textContent='Não foi possível buscar as cidades. Tente novamente.';}
+    },260);
+  };
+  form.onsubmit=async event=>{
+    event.preventDefault();
+    const row=selection();
+    if(!row)return;
+    for(const field of form.elements)field.disabled=true;
+    try{
+      const result=await api('update-residence',{state:row.uf,city:row.name,location:{ibge:row.ibge}},token);
+      current.textContent=result.cidade+' — '+result.estado;
+      query.value='';reset();notice.textContent='Residência atualizada.';loadStats();
+    }catch(e){notice.textContent=e.message;}
+    finally{uf.disabled=query.disabled=false;save.disabled=!selection();}
   };
 }
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}

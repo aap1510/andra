@@ -64,3 +64,9 @@ button:disabled{opacity:.62;cursor:not-allowed}.code-hint{display:block;margin:-
 @media(max-width:650px){.national-goal dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 #emailFormatHint{min-height:1.55em}
+
+#residenceEditor{margin-top:24px}#residenceEditor summary{display:list-item;cursor:pointer;width:100%;padding:10px 0;font-weight:700}.member-details dd{margin:0 0 10px;overflow-wrap:anywhere}.member-details dt{font-weight:700}.phone-editor [hidden]{display:none!important}
+
+#residenceEditor [hidden]{display:none!important}.member-pencil{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-inline-start:6px;width:36px;height:36px;background:transparent;border:0;color:var(--red);cursor:pointer;border-radius:6px}.member-pencil:hover,.member-pencil:focus-visible{background:#fff4e5}
+
+#memberDddHint[data-state="valid"]{color:#176c38}#memberDddHint[data-state="invalid"]{color:#a01620}
